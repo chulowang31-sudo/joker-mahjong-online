@@ -1,4 +1,3 @@
-import crypto from 'node:crypto';
 import type {
   AiPersonality,
   GameComplexity,
@@ -276,7 +275,7 @@ export class OnlineRoomManager {
   ): void {
     this.leaveRoom(peer);
     const code = this.generateCode();
-    const token = crypto.randomUUID();
+    const token = globalThis.crypto.randomUUID();
     const targetHumans: 2 | 3 | 4 =
       opts.targetHumans === 3 || opts.targetHumans === 4 ? opts.targetHumans : 2;
     const complexity: GameComplexity =
@@ -371,7 +370,7 @@ export class OnlineRoomManager {
     }
 
     this.leaveRoom(peer);
-    const token = crypto.randomUUID();
+    const token = globalThis.crypto.randomUUID();
     const session: HumanSeatSession = {
       seat: openSeat,
       token,
